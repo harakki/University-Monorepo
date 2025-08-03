@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<people>
+  <person>
+    <_first_name>Presto</_first_name>
+    <_last_name>Dog</_last_name>
+    <age>5</age>
+  </person>
+  <person>
+    <_first_name>Earth-Class</_first_name>
+    <_last_name>Waste Allocation Load Lifter</_last_name>
+  </person>
+</people>

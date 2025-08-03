@@ -1,0 +1,37 @@
+### Получить токен пользователя
+@client_secret = ...
+
+POST http://localhost:8484/realms/lab10/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id = lab10 &
+client_secret = {{client_secret}} &
+username = test &
+password = test &
+grant_type = password
+
+> {%
+    client.global.set("access_token", jsonPath(response.body, "$.access_token"))
+    client.global.set("refresh_token", jsonPath(response.body, "$.refresh_token"))
+%}
+
+### Получить данные текущего пользователя
+< {%
+    request.variables.set("access_token", client.global.get("access_token"))
+%}
+
+GET http://localhost:8080/api/v3/users/me
+Authorization: Bearer {{access_token}}
+
+### Измененить данные текущего пользователя
+< {%
+    request.variables.set("access_token", client.global.get("access_token"))
+%}
+
+PATCH http://localhost:8080/api/v3/users/me
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "about": "I love Pirate the cat!"
+}

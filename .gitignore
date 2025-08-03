@@ -1,0 +1,13 @@
+# Index cache
+.cache/
+
+# IDE
+.vscode/
+.idea/
+.vs/
+
+# Build artifacts
+cmake-*/
+build/
+bin/
+out/

@@ -1,0 +1,167 @@
+### Добавление питомца (кот Пират)
+POST http://localhost:8080/api/v3/pet
+Content-Type: application/json
+
+{
+  "name": "Pirate",
+  "category": {
+    "name": "Cats"
+  },
+  "tags": [
+    {
+      "name": "black"
+    },
+    {
+      "name": "one-eyed"
+    }
+  ],
+  "status": "AVAILABLE"
+}
+
+### Добавление питомца (пес Престо)
+POST http://localhost:8080/api/v3/pet
+Content-Type: application/json
+
+{
+  "name": "Presto",
+  "category": {
+    "name": "Dog"
+  },
+  "tags": [
+    {
+      "name": "orange"
+    },
+    {
+      "name": "sociable"
+    },
+    {
+      "name": "playful"
+    }
+  ],
+  "status": "PENDING"
+}
+
+### Добавление питомца (кот Ян)
+POST http://localhost:8080/api/v3/pet
+Content-Type: application/json
+
+{
+  "name": "Yan",
+  "category": {
+    "name": "Cats"
+  },
+  "tags": [
+    {
+      "name": "black"
+    },
+    {
+      "name": "one-eyed"
+    }
+  ],
+  "status": "SOLD"
+}
+
+### Добавление питомца (кот Лев)
+POST http://localhost:8080/api/v3/pet
+Content-Type: application/json
+
+{
+  "name": "Lev",
+  "category": {
+    "name": "Cats"
+  },
+  "tags": [
+    {
+      "name": "orange"
+    }
+  ],
+  "status": "SOLD"
+}
+
+### Добавление питомца (кот Том)
+POST http://localhost:8080/api/v3/pet
+Content-Type: application/json
+
+{
+  "name": "Tom",
+  "category": {
+    "name": "Cats"
+  },
+  "tags": [
+    {
+      "name": "black"
+    }
+  ],
+  "status": "SOLD"
+}
+
+### Добавление питомца (пес Нудлс)
+POST http://localhost:8080/api/v3/pet
+Content-Type: application/json
+
+{
+  "name": "Noodles",
+  "category": {
+    "name": "Dog"
+  },
+  "tags": [
+    {
+      "name": "gray"
+    },
+    {
+      "name": "introverted"
+    }
+  ],
+  "status": "AVAILABLE"
+}
+
+### Добавление питомца (пес Кирпич)
+POST http://localhost:8080/api/v3/pet
+Content-Type: application/json
+
+{
+  "name": "Kirpich",
+  "category": {
+    "name": "Dog"
+  },
+  "tags": [
+    {
+      "name": "yellow"
+    }
+  ],
+  "status": "PENDING"
+}
+
+### Добавление питомца (мышь Ириска)
+POST http://localhost:8080/api/v3/pet
+Content-Type: application/json
+
+{
+  "name": "Iriska",
+  "category": {
+    "name": "Mouse"
+  },
+  "tags": [
+    {
+      "name": "gray"
+    }
+  ],
+  "status": "AVAILABLE"
+}
+
+### Добавление питомца (кот Рыжик)
+POST http://localhost:8080/api/v3/pet
+Content-Type: application/json
+
+{
+  "name": "Ryzhik",
+  "category": {
+    "name": "Cats"
+  },
+  "tags": [
+    {
+      "name": "orange"
+    }
+  ],
+  "status": "PENDING"
+}

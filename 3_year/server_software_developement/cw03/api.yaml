@@ -1,0 +1,249 @@
+openapi: 3.0.3
+info:
+  title: Comment Management Service
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api/v3
+
+paths:
+  /posts/{postId}/comments:
+    get:
+      summary: Get all comments on the post
+      parameters:
+        - in: path
+          name: postId
+          required: true
+          schema:
+            type: integer
+          example: 1
+          description: Post ID
+      responses:
+        '200':
+          description: List of comments received
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Comment'
+                  meta:
+                    type: object
+                    properties:
+                      totalItems:
+                        type: integer
+                        example: 1
+        '500':
+          description: Internal server error
+
+  /comments:
+    post:
+      summary: Create a new comment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCommentRequest'
+      responses:
+        '201':
+          description: Comment created
+          headers:
+            Location:
+              description: The URL of the created comment
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comment'
+        '400':
+          description: Incorrect request data
+        '500':
+          description: Internal server error
+
+    get:
+      summary: Get list of comments
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+          description: Page number (starts with 1)
+        - in: query
+          name: size
+          schema:
+            type: integer
+            default: 20
+          description: Number of items per page (>= 1)
+      responses:
+        '200':
+          description: List of comments received
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Comment'
+                  meta:
+                    type: object
+                    properties:
+                      currentPage:
+                        type: integer
+                        example: 1
+                      pageSize:
+                        type: integer
+                        example: 20
+                      totalPages:
+                        type: integer
+                        example: 5
+                      totalItems:
+                        type: integer
+                        example: 1
+        '500':
+          description: Internal server error
+
+  /comments/{commentId}:
+    get:
+      summary: Get comment by ID
+      parameters:
+        - in: path
+          name: commentId
+          required: true
+          schema:
+            type: integer
+          example: 1
+          description: Comment ID
+      responses:
+        '200':
+          description: Comment received
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comment'
+        '404':
+          description: Comment not found
+        '500':
+          description: Internal server error
+
+    patch:
+      summary: Edit comment
+      parameters:
+        - in: path
+          name: commentId
+          required: true
+          schema:
+            type: integer
+          example: 1
+          description: Comment ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCommentRequest'
+      responses:
+        '200':
+          description: Comment update
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comment'
+        '400':
+          description: Incorrect request
+        '404':
+          description: Comment not found
+        '500':
+          description: Internal server error
+
+    delete:
+      summary: Delete comment
+      parameters:
+        - in: path
+          name: commentId
+          required: true
+          schema:
+            type: integer
+          example: 1
+          description: Comment ID
+      responses:
+        '204':
+          description: Comment deleted
+        '404':
+          description: Comment not found
+        '500':
+          description: Internal server error
+
+components:
+  schemas:
+    Comment:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+          description: Comment ID
+        text:
+          type: string
+          example: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          description: Comment text
+        authorId:
+          type: integer
+          example: 1
+          description: Author ID
+        postId:
+          type: integer
+          example: 1
+          description: Post ID
+        createdAt:
+          type: string
+          format: date-time
+          example: '2025-03-17T00:00:00Z'
+          description: Comment creation time
+        updatedAt:
+          type: string
+          format: date-time
+          example: '2025-03-17T00:00:00Z'
+          description: Comment update time
+      required:
+        - id
+        - text
+        - authorId
+        - postId
+        - createdAt
+
+    CreateCommentRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          example: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          description: Comment text
+        authorId:
+          type: integer
+          example: 1
+          description: Author ID
+        postId:
+          type: integer
+          example: 1
+          description: Post ID
+      required:
+        - text
+        - authorId
+        - postId
+
+    UpdateCommentRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          example: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          description: Comment text
+      required:
+        - text

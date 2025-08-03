@@ -1,0 +1,13 @@
+rootProject.name = "uni-server-software"
+include("hw01")
+include("hw02")
+include("hw03")
+include("hw04")
+include("hw05")
+include("hw06")
+include("hw07")
+include("hw08-10")
+include("hw11")
+include("cw01")
+include("cw02")
+include("cw04")

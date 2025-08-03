@@ -1,0 +1,11 @@
+.vscode/
+.cache/
+.idea/
+
+# CMake
+cmake-build-*/
+build/
+out/
+
+# macOS
+.DS_Store

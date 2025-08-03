@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="src\roman-numbers\CException.cpp">
+      <Filter>Классы</Filter>
+    </ClCompile>
+    <ClCompile Include="src\roman-numbers\CRomanNumber.cpp">
+      <Filter>Классы</Filter>
+    </ClCompile>
+    <ClCompile Include="src\roman-numbers\CRomanNumberException.cpp">
+      <Filter>Классы</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lab5.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\roman-numbers\CException.hpp">
+      <Filter>Классы</Filter>
+    </ClInclude>
+    <ClInclude Include="src\roman-numbers\CRomanNumber.hpp">
+      <Filter>Классы</Filter>
+    </ClInclude>
+    <ClInclude Include="src\roman-numbers\CRomanNumberException.hpp">
+      <Filter>Классы</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Классы">
+      <UniqueIdentifier>{f35254e5-39cc-4628-9acc-069fcb2ae4fa}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

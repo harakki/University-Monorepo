@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+                   objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1743874071344-1" author="harakki">
+        <createTable tableName="cash_payments">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_cash_payments"/>
+            </column>
+            <column name="cash_tendered" type="FLOAT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1743874071344-2" author="harakki">
+        <createTable tableName="check_payments">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_check_payments"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="bank_id" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1743874071344-3" author="harakki">
+        <createTable tableName="credit_payments">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_credit_payments"/>
+            </column>
+            <column name="number" type="VARCHAR(255)"/>
+            <column name="type" type="VARCHAR(255)"/>
+            <column name="exp_date" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1743874071344-4" author="harakki">
+        <createTable tableName="customers">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_customers"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="city" type="VARCHAR(255)"/>
+            <column name="street" type="VARCHAR(255)"/>
+            <column name="zipcode" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1743874071344-5" author="harakki">
+        <createTable tableName="items">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_items"/>
+            </column>
+            <column name="description" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="symbol" type="VARCHAR(255)"/>
+            <column name="value" type="DECIMAL"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1743874071344-6" author="harakki">
+        <createTable tableName="order_details">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_order_details"/>
+            </column>
+            <column name="tax_status" type="VARCHAR(255)"/>
+            <column name="order_id" type="BIGINT"/>
+            <column name="item_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="symbol" type="VARCHAR(255)"/>
+            <column name="value" type="INT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1743874071344-7" author="harakki">
+        <createTable tableName="orders">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_orders"/>
+            </column>
+            <column name="date" type="DATETIME"/>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="customer_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1743874071344-8" author="harakki">
+        <createTable tableName="payment">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_payment"/>
+            </column>
+            <column name="amount" type="FLOAT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="order_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1743874071344-9" author="harakki">
+        <addForeignKeyConstraint constraintName="fk_cash_payments_on_id" baseColumnNames="id"
+                                 baseTableName="cash_payments" referencedColumnNames="id"
+                                 referencedTableName="payment"/>
+    </changeSet>
+    <changeSet id="1743874071344-10" author="harakki">
+        <addForeignKeyConstraint constraintName="fk_check_payments_on_id" baseColumnNames="id"
+                                 baseTableName="check_payments" referencedColumnNames="id"
+                                 referencedTableName="payment"/>
+    </changeSet>
+    <changeSet id="1743874071344-11" author="harakki">
+        <addForeignKeyConstraint constraintName="fk_credit_payments_on_id" baseColumnNames="id"
+                                 baseTableName="credit_payments" referencedColumnNames="id"
+                                 referencedTableName="payment"/>
+    </changeSet>
+    <changeSet id="1743874071344-12" author="harakki">
+        <addForeignKeyConstraint constraintName="fk_orders_on_customer" baseColumnNames="customer_id"
+                                 baseTableName="orders" referencedColumnNames="id" referencedTableName="customers"/>
+    </changeSet>
+    <changeSet id="1743874071344-13" author="harakki">
+        <addForeignKeyConstraint constraintName="fk_order_details_on_item" baseColumnNames="item_id"
+                                 baseTableName="order_details" referencedColumnNames="id" referencedTableName="items"/>
+    </changeSet>
+    <changeSet id="1743874071344-14" author="harakki">
+        <addForeignKeyConstraint constraintName="fk_order_details_on_order" baseColumnNames="order_id"
+                                 baseTableName="order_details" referencedColumnNames="id" referencedTableName="orders"/>
+    </changeSet>
+    <changeSet id="1743874071344-15" author="harakki">
+        <addForeignKeyConstraint constraintName="fk_payment_on_order" baseColumnNames="order_id" baseTableName="payment"
+                                 referencedColumnNames="id" referencedTableName="orders"/>
+    </changeSet>
+</databaseChangeLog>

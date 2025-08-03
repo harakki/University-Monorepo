@@ -1,0 +1,12 @@
+services:
+  pop3server:
+    image: dovecot/dovecot:latest 
+    container_name: dovecot_official_pop3
+    environment:
+      - DOVECOT_DISABLE_PLAINTEXT_AUTH=no
+    ports:
+      - "110:31110" # POP3
+      - "24:31024"  # LMTP
+    volumes:
+      - ./99-enable-pop3.conf:/etc/dovecot/conf.d/99-enable-pop3.conf:ro
+      - ./passwd:/etc/dovecot/passwd:ro

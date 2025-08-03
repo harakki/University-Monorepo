@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="src\CJSONLoader.cpp">
+      <Filter>Классы</Filter>
+    </ClCompile>
+    <ClCompile Include="src\CJSONPersonLoaderFactory.cpp">
+      <Filter>Классы</Filter>
+    </ClCompile>
+    <ClCompile Include="src\CPerson.cpp">
+      <Filter>Классы</Filter>
+    </ClCompile>
+    <ClCompile Include="src\CXMLLoader.cpp">
+      <Filter>Классы</Filter>
+    </ClCompile>
+    <ClCompile Include="src\CXMLLoader.hpp">
+      <Filter>Классы</Filter>
+    </ClCompile>
+    <ClCompile Include="src\CXMLPersonLoaderFactory.cpp">
+      <Filter>Классы</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lab6.cpp" />
+    <ClCompile Include="..\include\pugixml\pugixml.cpp">
+      <Filter>Сторонние библиотеки\pugixml</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\CAbstractPersonLoader.hpp">
+      <Filter>Классы</Filter>
+    </ClInclude>
+    <ClInclude Include="src\CAbstractPersonLoaderFactory.hpp">
+      <Filter>Классы</Filter>
+    </ClInclude>
+    <ClInclude Include="src\CJSONLoader.hpp">
+      <Filter>Классы</Filter>
+    </ClInclude>
+    <ClInclude Include="src\CJSONPersonLoaderFactory.hpp">
+      <Filter>Классы</Filter>
+    </ClInclude>
+    <ClInclude Include="src\CPerson.hpp">
+      <Filter>Классы</Filter>
+    </ClInclude>
+    <ClInclude Include="src\CXMLPersonLoaderFactory.hpp">
+      <Filter>Классы</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\nlohmann\json.hpp">
+      <Filter>Сторонние библиотеки\nlohmann</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\pugixml\pugiconfig.hpp">
+      <Filter>Сторонние библиотеки\pugixml</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\pugixml\pugixml.hpp">
+      <Filter>Сторонние библиотеки\pugixml</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Сторонние библиотеки">
+      <UniqueIdentifier>{044cb79d-f13c-4696-a927-eb67e6820383}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Сторонние библиотеки\nlohmann">
+      <UniqueIdentifier>{4eb5f0d8-a8fb-4a6b-b922-0392217f62d9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Сторонние библиотеки\pugixml">
+      <UniqueIdentifier>{518f0a6e-9b71-47a4-8984-00f44f2fee38}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Классы">
+      <UniqueIdentifier>{f9cbf0cf-a9de-4912-8730-65838d858c45}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="data\person.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="data\person.json" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+package com.harakki.uni.server.software.hw08.to.hw10.dto;
+
+import java.io.Serializable;
+import java.util.UUID;
+
+/**
+ * DTO for {@link com.harakki.uni.server.software.hw08.to.hw10.model.User}
+ */
+public record UserSummaryDto(
+
+        Long id,
+        UUID keycloakSubjectId,
+        String about
+
+) implements Serializable {
+}

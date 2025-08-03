@@ -1,0 +1,28 @@
+services:
+  # Настройка
+  # ---------
+  # 1. Создать realm в 'Manage realms' -> 'Create realm'
+  # 2. Создать клиент для приложения 'Clients' -> 'Create client' ->
+  #    включить 'Client authentication', 'Authorization', 'Direct access grants' ->
+  #    'Root URL': "http://{{IP_приложения}}", 'Valid redirect URIs': "http://{{IP_приложения}}/*"
+  # 3. Создание ролей для пользователей 'Realm roles' -> 'Create role'
+  # 4. Создать пользователей в 'Users' -> 'Add user'
+  #    - Добавить роли пользователю в 'Role mapping' -> 'Assign role' -> 'Filter by realm roles'
+  #    - Добавить пароль пользователям в 'Credentials' -> 'Set password' -> выключить 'Temporary'
+  keycloak:
+    image: 'quay.io/keycloak/keycloak:26.3'
+    environment:
+      - 'KEYCLOAK_ADMIN=admin'
+      - 'KEYCLOAK_ADMIN_PASSWORD=admin'
+    command:
+      - 'start-dev'
+    ports:
+      - '8081:8080'
+  postgres:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=users'
+      - 'POSTGRES_USER=postgres'
+      - 'POSTGRES_HOST_AUTH_METHOD=trust'
+    ports:
+      - '5432:5432'
